@@ -1,0 +1,6 @@
+{
+  "name": "TinyLesson",
+  "description": "Zero-backend interactive micro-lessons compressed into tiny #v1= shareable links using deflate-raw.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

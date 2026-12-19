@@ -1,0 +1,13 @@
+{
+  "name": "tinylesson",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "node -e \"import('node:http').then(async({createServer})=>{const fs=await import('node:fs');const path=await import('node:path');const args=process.argv.slice(1);const pIdx=args.indexOf('--port');const port=Number(pIdx>=0&&args[pIdx+1]?args[pIdx+1]:process.env.PORT||3000);const mime={'.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8','.js':'application/javascript; charset=utf-8','.svg':'image/svg+xml'};const allowed=new Set(['index.html','style.css','app.js']);const srv=createServer((req,res)=>{const clean=(req.url||'/').split('?')[0];const name=clean==='/'?'index.html':clean.replace(/^\\/+/, '');if(!allowed.has(name)||!fs.existsSync(name)){res.writeHead(404);res.end('Not found');return;}res.writeHead(200,{'Content-Type':mime[path.extname(name)]||'application/octet-stream','Cache-Control':'no-store'});fs.createReadStream(name).pipe(res);});srv.listen(port,'0.0.0.0',()=>console.log('TinyLesson static server on http://0.0.0.0:'+port));const stop=()=>srv.close(()=>process.exit(0));process.on('SIGTERM',stop);process.on('SIGINT',stop);})\" --",
+    "build": "node -e \"import('node:fs').then(fs=>{fs.rmSync('dist',{recursive:true,force:true});fs.mkdirSync('dist',{recursive:true});for(const f of ['index.html','style.css','app.js'])fs.copyFileSync(f,'dist/'+f);console.log('Copied vanilla files to dist/');})\"",
+    "preview": "npm run dev",
+    "clean": "node -e \"import('node:fs').then(fs=>fs.rmSync('dist',{recursive:true,force:true}))\"",
+    "lint": "node --check app.js"
+  }
+}
